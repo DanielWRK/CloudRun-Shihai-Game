@@ -1,4 +1,8 @@
-const socket = io();
+// Cambia la primera línea:
+const socket = io({
+    transports: ['websocket', 'polling'] // Asegura compatibilidad
+});
+
 const gridElement = document.getElementById('tablero');
 const tuColorSpan = document.getElementById('tu-color');
 const turnoSpan = document.getElementById('turno');
