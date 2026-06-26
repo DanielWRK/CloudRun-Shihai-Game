@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shihai - Bloques Consolidados</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(8, 50px); gap: 5px; justify-content: center; margin-top: 20px; }
+        .cell { width: 50px; height: 50px; background: #333; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .cell:hover { background: #444; }
+        /* Colores Fichas */
+        .aqua { background: #00ffff; box-shadow: 0 0 10px #00ffff; }
+        .morado { background: #bf00ff; box-shadow: 0 0 10px #bf00ff; }
+        /* Versiones Oscuras (Consolidadas) */
+        .aqua.oscuro { background: #008b8b; box-shadow: none; border: 2px solid #004444; }
+        .morado.oscuro { background: #5d0080; box-shadow: none; border: 2px solid #2e0040; }
+        .info { margin: 20px; font-size: 1.2rem; }
+    </style>
+</head>
+<!-- Pantalla de Ganador (Oculta por defecto) -->
+<div id="overlay" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); flex-direction: column; justify-content: center; align-items: center; z-index: 100;">
+    <h1 id="mensaje-ganador" style="font-size: 3rem; margin-bottom: 20px;"></h1>
+    <button onclick="reiniciar()" style="padding: 15px 30px; font-size: 1.5rem; cursor: pointer; background: #222; color: white; border: 2px solid white; border-radius: 8px;">Jugar de Nuevo</button>
+</div>
+<body>
+    <h1>SHIHAI</h1>
+    <div class="info">
+        Eres: <span id="tu-color">-</span> | Turno de: <span id="turno">-</span> <br>
+        Aqua: <span id="p-aqua">0</span> | Morado: <span id="p-morado">0</span>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <button id="btn-auto" onclick="solicitarAutoFill()" style="background: #444; color: #aaa; border: 1px solid #666; padding: 5px 10px; cursor: pointer; border-radius: 4px;">
+            ⚡ Auto-Fill (Test)
+        </button>
+    </div>
+
+    <div class="grid" id="tablero"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
